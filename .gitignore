@@ -1,0 +1,15 @@
+# compiled programs and test output (made by `make` and `make test`)
+build/
+tests/output/
+
+# Python
+__pycache__/
+*.pyc
+
+# local only: old versions, editor and tool settings
+backup/
+.claude/
+.vscode/
+
+# Office lock files
+~$*

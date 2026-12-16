@@ -1,0 +1,45 @@
+$ ./build/bb_sem -p 2 -c 2 -n 4 -b 2 -d 20 -s 1
+Bounded-buffer monitor
+monitor implementation : built from semaphores, OSC 6.7.2 (Hoare: signal-and-wait)
+producers=2 consumers=2 items/producer=4 capacity=2 max_delay=20ms seed=1
+[    0.088 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[    0.121 ms] C2    WAIT      buffer empty (0/2) -> wait(not_empty)
+[    1.171 ms] P1    INSERT    item=0 count=1/2
+[    1.197 ms] C1    REMOVE    item=0 count=0/2
+[    1.241 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   11.250 ms] P2    INSERT    item=4 count=1/2
+[   11.340 ms] C2    REMOVE    item=4 count=0/2
+[   17.452 ms] P2    INSERT    item=5 count=1/2
+[   17.518 ms] C1    REMOVE    item=5 count=0/2
+[   21.325 ms] P1    INSERT    item=1 count=1/2
+[   21.424 ms] C2    REMOVE    item=1 count=0/2
+[   22.616 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   28.639 ms] P2    INSERT    item=6 count=1/2
+[   28.709 ms] C1    REMOVE    item=6 count=0/2
+[   32.421 ms] P1    INSERT    item=2 count=1/2
+[   33.522 ms] C2    REMOVE    item=2 count=0/2
+[   37.789 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   41.614 ms] C2    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   45.877 ms] P2    INSERT    item=7 count=1/2
+[   46.030 ms] C1    REMOVE    item=7 count=0/2
+[   48.140 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   51.515 ms] P1    INSERT    item=3 count=1/2
+[   51.576 ms] C2    REMOVE    item=3 count=0/2
+[   51.729 ms] main  STOP      count=1/2
+[   51.793 ms] C1    DONE      count=0/2
+[   51.850 ms] main  STOP      count=1/2
+[   71.676 ms] C2    DONE      count=0/2
+---------------- SUMMARY ----------------
+items produced          : 8 (checksum 28)
+items consumed          : 8 (checksum 28)
+lost or duplicated items: 0
+max items in buffer     : 1 (capacity 2)
+invariant violations    : 0
+waits on not_full       : 0
+waits on not_empty      : 7
+re-checks after wake-up : 0
+  C1   consumed 4 items
+  C2   consumed 4 items
+elapsed                 : 71.8 ms
+RESULT                  : PASS
+[exit status 0]

@@ -1,0 +1,5 @@
+# Only needed for the Streamlit visualizer (the extension).
+# The C programs need nothing but gcc.
+streamlit>=1.40
+plotly>=5.20
+pandas>=2.0

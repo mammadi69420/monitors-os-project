@@ -1,0 +1,601 @@
+{
+  "environment": {
+    "system": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "cpus": 20,
+    "os": "Ubuntu 24.04.4 LTS",
+    "cpu": "13th Gen Intel(R) Core(TM) i5-13500HX"
+  },
+  "tests": {
+    "passed": 31,
+    "total": 31,
+    "cases": [
+      {
+        "name": "bb_cv_typical",
+        "command": "bb_cv -p 3 -c 2 -n 8 -b 4 -d 5",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_cv_capacity1",
+        "command": "bb_cv -p 4 -c 4 -n 25 -b 1 -d 1",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_cv_1prod_8cons",
+        "command": "bb_cv -p 1 -c 8 -n 40 -b 3 -d 1",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_cv_8prod_1cons",
+        "command": "bb_cv -p 8 -c 1 -n 10 -b 2 -d 1",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_cv_zero_items",
+        "command": "bb_cv -p 2 -c 2 -n 0 -b 2",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_cv_stress",
+        "command": "bb_cv -p 4 -c 4 -n 50000 -b 8 -d 0 -q",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_cv_bad_capacity",
+        "command": "bb_cv -b 0",
+        "expected": 64,
+        "got": 64,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_typical",
+        "command": "bb_sem -p 3 -c 2 -n 8 -b 4 -d 5",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_capacity1",
+        "command": "bb_sem -p 4 -c 4 -n 25 -b 1 -d 1",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_1prod_8cons",
+        "command": "bb_sem -p 1 -c 8 -n 40 -b 3 -d 1",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_8prod_1cons",
+        "command": "bb_sem -p 8 -c 1 -n 10 -b 2 -d 1",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_zero_items",
+        "command": "bb_sem -p 2 -c 2 -n 0 -b 2",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_stress",
+        "command": "bb_sem -p 4 -c 4 -n 50000 -b 8 -d 0 -q",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "bb_sem_bad_capacity",
+        "command": "bb_sem -b 0",
+        "expected": 64,
+        "got": 64,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_classic5",
+        "command": "dp_cv -n 5 -m 3 -t 10 -e 10",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_two",
+        "command": "dp_cv -n 2 -m 5 -t 5 -e 5",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_three",
+        "command": "dp_cv -n 3 -m 5 -t 5 -e 5",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_no_thinking",
+        "command": "dp_cv -n 5 -m 20 -t 0 -e 2",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_zero_meals",
+        "command": "dp_cv -n 5 -m 0",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_stress",
+        "command": "dp_cv -n 50 -m 2000 -t 0 -e 0 -q",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_cv_one_phil",
+        "command": "dp_cv -n 1",
+        "expected": 64,
+        "got": 64,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_classic5",
+        "command": "dp_sem -n 5 -m 3 -t 10 -e 10",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_two",
+        "command": "dp_sem -n 2 -m 5 -t 5 -e 5",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_three",
+        "command": "dp_sem -n 3 -m 5 -t 5 -e 5",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_no_thinking",
+        "command": "dp_sem -n 5 -m 20 -t 0 -e 2",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_zero_meals",
+        "command": "dp_sem -n 5 -m 0",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_stress",
+        "command": "dp_sem -n 50 -m 2000 -t 0 -e 0 -q",
+        "expected": 0,
+        "got": 0,
+        "pass": true
+      },
+      {
+        "name": "dp_sem_one_phil",
+        "command": "dp_sem -n 1",
+        "expected": 64,
+        "got": 64,
+        "pass": true
+      },
+      {
+        "name": "dp_deadlock_five",
+        "command": "dp_deadlock -n 5 -m 3 -h 50",
+        "expected": 2,
+        "got": 2,
+        "pass": true
+      },
+      {
+        "name": "dp_deadlock_two",
+        "command": "dp_deadlock -n 2 -m 3 -h 50",
+        "expected": 2,
+        "got": 2,
+        "pass": true
+      },
+      {
+        "name": "dp_deadlock_bad_input",
+        "command": "dp_deadlock -n 1",
+        "expected": 64,
+        "got": 64,
+        "pass": true
+      }
+    ]
+  },
+  "bounded_buffer": [
+    {
+      "capacity": 1,
+      "program": "bb_cv",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 140728.6,
+      "rechecks": 8792.0,
+      "rechecks_min": 7527.0,
+      "rechecks_max": 10229.0,
+      "ms": 2208.76,
+      "ms_min": 2140.2,
+      "ms_max": 2261.9,
+      "switches": 190140.2
+    },
+    {
+      "capacity": 1,
+      "program": "bb_sem",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 47390.4,
+      "rechecks": 0.0,
+      "rechecks_min": 0.0,
+      "rechecks_max": 0.0,
+      "ms": 1880.5,
+      "ms_min": 1763.0,
+      "ms_max": 2078.8,
+      "switches": 218018.6
+    },
+    {
+      "capacity": 2,
+      "program": "bb_cv",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 59688.0,
+      "rechecks": 9409.4,
+      "rechecks_min": 8916.0,
+      "rechecks_max": 9674.0,
+      "ms": 1097.6000000000001,
+      "ms_min": 1048.9,
+      "ms_max": 1162.9,
+      "switches": 167153.6
+    },
+    {
+      "capacity": 2,
+      "program": "bb_sem",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 39772.4,
+      "rechecks": 0.0,
+      "rechecks_min": 0.0,
+      "rechecks_max": 0.0,
+      "ms": 1643.98,
+      "ms_min": 1615.5,
+      "ms_max": 1677.1,
+      "switches": 192610.6
+    },
+    {
+      "capacity": 4,
+      "program": "bb_cv",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 38955.6,
+      "rechecks": 5197.4,
+      "rechecks_min": 5067.0,
+      "rechecks_max": 5387.0,
+      "ms": 708.02,
+      "ms_min": 690.8,
+      "ms_max": 750.1,
+      "switches": 111007.4
+    },
+    {
+      "capacity": 4,
+      "program": "bb_sem",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 30040.0,
+      "rechecks": 0.0,
+      "rechecks_min": 0.0,
+      "rechecks_max": 0.0,
+      "ms": 1337.1000000000001,
+      "ms_min": 1307.4,
+      "ms_max": 1359.4,
+      "switches": 157925
+    },
+    {
+      "capacity": 8,
+      "program": "bb_cv",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 23760.6,
+      "rechecks": 3066.0,
+      "rechecks_min": 2968.0,
+      "rechecks_max": 3148.0,
+      "ms": 434.86,
+      "ms_min": 427.8,
+      "ms_max": 443.8,
+      "switches": 69305.8
+    },
+    {
+      "capacity": 8,
+      "program": "bb_sem",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 21539.2,
+      "rechecks": 0.0,
+      "rechecks_min": 0.0,
+      "rechecks_max": 0.0,
+      "ms": 911.56,
+      "ms_min": 881.5,
+      "ms_max": 953.0,
+      "switches": 110830.8
+    },
+    {
+      "capacity": 16,
+      "program": "bb_cv",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 13470.0,
+      "rechecks": 1618.4,
+      "rechecks_min": 1544.0,
+      "rechecks_max": 1684.0,
+      "ms": 247.02,
+      "ms_min": 240.0,
+      "ms_max": 259.3,
+      "switches": 41941
+    },
+    {
+      "capacity": 16,
+      "program": "bb_sem",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 13956.0,
+      "rechecks": 0.0,
+      "rechecks_min": 0.0,
+      "rechecks_max": 0.0,
+      "ms": 574.36,
+      "ms_min": 546.4,
+      "ms_max": 619.1,
+      "switches": 73257.8
+    },
+    {
+      "capacity": 64,
+      "program": "bb_cv",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 3428.6,
+      "rechecks": 355.6,
+      "rechecks_min": 285.0,
+      "rechecks_max": 410.0,
+      "ms": 92.06,
+      "ms_min": 89.0,
+      "ms_max": 95.9,
+      "switches": 18284.4
+    },
+    {
+      "capacity": 64,
+      "program": "bb_sem",
+      "runs": 5,
+      "all_pass": true,
+      "waits": 2869.0,
+      "rechecks": 0.0,
+      "rechecks_min": 0.0,
+      "rechecks_max": 0.0,
+      "ms": 154.92,
+      "ms_min": 143.6,
+      "ms_max": 169.2,
+      "switches": 27074.4
+    }
+  ],
+  "dining": [
+    {
+      "philosophers": 2,
+      "program": "dp_cv",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 2000,
+      "violations": 0,
+      "max_eating": 1,
+      "limit": 1,
+      "ms": 27.066666666666666,
+      "meals_per_ms": 73.89162561576354
+    },
+    {
+      "philosophers": 2,
+      "program": "dp_sem",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 2000,
+      "violations": 0,
+      "max_eating": 1,
+      "limit": 1,
+      "ms": 72.53333333333333,
+      "meals_per_ms": 27.573529411764707
+    },
+    {
+      "philosophers": 3,
+      "program": "dp_cv",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 3000,
+      "violations": 0,
+      "max_eating": 1,
+      "limit": 1,
+      "ms": 41.96666666666667,
+      "meals_per_ms": 71.48530579825258
+    },
+    {
+      "philosophers": 3,
+      "program": "dp_sem",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 3000,
+      "violations": 0,
+      "max_eating": 1,
+      "limit": 1,
+      "ms": 126.33333333333333,
+      "meals_per_ms": 23.7467018469657
+    },
+    {
+      "philosophers": 5,
+      "program": "dp_cv",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 5000,
+      "violations": 0,
+      "max_eating": 2,
+      "limit": 2,
+      "ms": 13.766666666666667,
+      "meals_per_ms": 363.1961259079903
+    },
+    {
+      "philosophers": 5,
+      "program": "dp_sem",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 5000,
+      "violations": 0,
+      "max_eating": 2,
+      "limit": 2,
+      "ms": 193.56666666666666,
+      "meals_per_ms": 25.830893748923714
+    },
+    {
+      "philosophers": 10,
+      "program": "dp_cv",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 10000,
+      "violations": 0,
+      "max_eating": 5,
+      "limit": 5,
+      "ms": 63.86666666666667,
+      "meals_per_ms": 156.57620041753654
+    },
+    {
+      "philosophers": 10,
+      "program": "dp_sem",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 10000,
+      "violations": 0,
+      "max_eating": 5,
+      "limit": 5,
+      "ms": 360.46666666666664,
+      "meals_per_ms": 27.741816164231555
+    },
+    {
+      "philosophers": 20,
+      "program": "dp_cv",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 20000,
+      "violations": 0,
+      "max_eating": 10,
+      "limit": 10,
+      "ms": 130.06666666666666,
+      "meals_per_ms": 153.76729882111738
+    },
+    {
+      "philosophers": 20,
+      "program": "dp_sem",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 20000,
+      "violations": 0,
+      "max_eating": 10,
+      "limit": 10,
+      "ms": 742.8333333333334,
+      "meals_per_ms": 26.923939869867624
+    },
+    {
+      "philosophers": 50,
+      "program": "dp_cv",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 50000,
+      "violations": 0,
+      "max_eating": 24,
+      "limit": 25,
+      "ms": 303.73333333333335,
+      "meals_per_ms": 164.6180860403863
+    },
+    {
+      "philosophers": 50,
+      "program": "dp_sem",
+      "runs": 3,
+      "all_pass": true,
+      "meals": 50000,
+      "violations": 0,
+      "max_eating": 24,
+      "limit": 25,
+      "ms": 1875.1666666666665,
+      "meals_per_ms": 26.66429650697716
+    }
+  ],
+  "fairness": [
+    {
+      "program": "dp_cv",
+      "runs": 3,
+      "avg_wait_ms": 4.286666666666667,
+      "longest_wait_ms": 23.76
+    },
+    {
+      "program": "dp_sem",
+      "runs": 3,
+      "avg_wait_ms": 4.226666666666667,
+      "longest_wait_ms": 23.6
+    }
+  ],
+  "deadlock": [
+    {
+      "solution": "semaphore per chopstick",
+      "hold_ms": 0,
+      "runs": 20,
+      "deadlocks": 7
+    },
+    {
+      "solution": "semaphore per chopstick",
+      "hold_ms": 1,
+      "runs": 20,
+      "deadlocks": 20
+    },
+    {
+      "solution": "semaphore per chopstick",
+      "hold_ms": 5,
+      "runs": 20,
+      "deadlocks": 20
+    },
+    {
+      "solution": "semaphore per chopstick",
+      "hold_ms": 20,
+      "runs": 20,
+      "deadlocks": 20
+    },
+    {
+      "solution": "dp_cv",
+      "hold_ms": null,
+      "runs": 20,
+      "deadlocks": 0
+    },
+    {
+      "solution": "dp_sem",
+      "hold_ms": null,
+      "runs": 20,
+      "deadlocks": 0
+    }
+  ]
+}

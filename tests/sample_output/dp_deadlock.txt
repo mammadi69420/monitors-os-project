@@ -1,0 +1,25 @@
+$ ./build/dp_deadlock -n 5 -m 3 -h 20 -s 1
+Dining philosophers WITHOUT a monitor (one semaphore per chopstick)
+philosophers=5 meals_each=3 hold=20ms max_eat=30ms seed=1
+[    0.120 ms] P0    HUNGRY    wants chopstick 0 (left)
+[    0.147 ms] P0    TAKE      holds chopstick 0 and now wants chopstick 1 (right)
+[    0.156 ms] P2    HUNGRY    wants chopstick 2 (left)
+[    0.173 ms] P2    TAKE      holds chopstick 2 and now wants chopstick 3 (right)
+[    0.195 ms] P1    HUNGRY    wants chopstick 1 (left)
+[    0.201 ms] P4    HUNGRY    wants chopstick 4 (left)
+[    0.220 ms] P4    TAKE      holds chopstick 4 and now wants chopstick 0 (right)
+[    0.227 ms] P1    TAKE      holds chopstick 1 and now wants chopstick 2 (right)
+[    0.233 ms] P3    HUNGRY    wants chopstick 3 (left)
+[    0.235 ms] P3    TAKE      holds chopstick 3 and now wants chopstick 4 (right)
+[   20.237 ms] main  DEADLOCK  every philosopher holds its left chopstick
+---------------- SUMMARY ----------------
+DEADLOCK DETECTED after 20.3 ms
+  P0 holds chopstick 0 and waits for chopstick 1 (held by P1)
+  P1 holds chopstick 1 and waits for chopstick 2 (held by P2)
+  P2 holds chopstick 2 and waits for chopstick 3 (held by P3)
+  P3 holds chopstick 3 and waits for chopstick 4 (held by P4)
+  P4 holds chopstick 4 and waits for chopstick 0 (held by P0)
+circular wait           : P0 -> P1 -> ... -> P4 -> P0
+meals eaten before deadlock: 0 of 15
+RESULT                  : DEADLOCK
+[exit status 2]

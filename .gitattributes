@@ -1,0 +1,9 @@
+# The C code, the Makefile and the test script must keep Unix line endings,
+# or they will not build and run on Ubuntu after a checkout on Windows.
+* text=auto eol=lf
+
+*.pdf  binary
+*.docx binary
+*.pptx binary
+*.zip  binary
+*.png  binary

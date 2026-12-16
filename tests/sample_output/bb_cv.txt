@@ -1,0 +1,48 @@
+$ ./build/bb_cv -p 2 -c 2 -n 4 -b 2 -d 20 -s 46
+Bounded-buffer monitor
+monitor implementation : pthread mutex + condition variables (Mesa: signal-and-continue)
+producers=2 consumers=2 items/producer=4 capacity=2 max_delay=20ms seed=46
+[    0.086 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[    0.162 ms] C2    WAIT      buffer empty (0/2) -> wait(not_empty)
+[    0.189 ms] P2    INSERT    item=4 count=1/2
+[    0.221 ms] C1    REMOVE    item=4 count=0/2
+[    4.309 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[    7.285 ms] P2    INSERT    item=5 count=1/2
+[    7.342 ms] C2    REMOVE    item=5 count=0/2
+[   12.229 ms] P1    INSERT    item=0 count=1/2
+[   12.270 ms] P1    INSERT    item=1 count=2/2
+[   12.292 ms] C1    REMOVE    item=0 count=1/2
+[   17.365 ms] C1    REMOVE    item=1 count=0/2
+[   18.474 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   20.459 ms] C2    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   24.402 ms] P2    INSERT    item=6 count=1/2
+[   24.469 ms] C1    REMOVE    item=6 count=0/2
+[   29.356 ms] P1    INSERT    item=2 count=1/2
+[   29.425 ms] C2    REMOVE    item=2 count=0/2
+[   37.513 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   41.461 ms] C2    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   44.464 ms] P1    INSERT    item=3 count=1/2
+[   44.512 ms] P2    INSERT    item=7 count=2/2
+[   44.554 ms] C1    REMOVE    item=3 count=1/2
+[   44.561 ms] C1    REMOVE    item=7 count=0/2
+[   44.565 ms] C1    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   44.590 ms] main  STOP      count=1/2
+[   44.624 ms] C1    DONE      count=0/2
+[   44.631 ms] C2    RECHECK   woken but buffer is empty again
+[   44.647 ms] C2    WAIT      buffer empty (0/2) -> wait(not_empty)
+[   44.666 ms] main  STOP      count=1/2
+[   44.691 ms] C2    DONE      count=0/2
+---------------- SUMMARY ----------------
+items produced          : 8 (checksum 28)
+items consumed          : 8 (checksum 28)
+lost or duplicated items: 0
+max items in buffer     : 2 (capacity 2)
+invariant violations    : 0
+waits on not_full       : 0
+waits on not_empty      : 9
+re-checks after wake-up : 1
+  C1   consumed 6 items
+  C2   consumed 2 items
+elapsed                 : 44.7 ms
+RESULT                  : PASS
+[exit status 0]

@@ -1,0 +1,50 @@
+$ ./build/dp_sem -n 5 -m 2 -t 20 -e 20 -s 1
+Dining-philosophers monitor
+monitor implementation : built from semaphores, OSC 6.7.2 (Hoare: signal-and-wait)
+philosophers=5 meals_each=2 max_think=20ms max_eat=20ms seed=1
+[    1.255 ms] P2    HUNGRY    state=[T T H T T]
+[    1.277 ms] P2    EATING    state=[T T E T T]
+[    3.248 ms] P1    HUNGRY    state=[T H E T T]
+[    5.236 ms] P0    HUNGRY    state=[H H E T T]
+[    5.259 ms] P0    EATING    state=[E H E T T]
+[   11.338 ms] P0    THINKING  state=[T H E T T]
+[   17.379 ms] P4    HUNGRY    state=[T H E T H]
+[   17.409 ms] P4    EATING    state=[T H E T E]
+[   18.443 ms] P2    THINKING  state=[T H T T E]
+[   18.463 ms] P1    EATING    state=[T E T T E]
+[   20.244 ms] P3    HUNGRY    state=[T E T H E]
+[   21.672 ms] P2    HUNGRY    state=[T E H H E]
+[   24.571 ms] P4    THINKING  state=[T E H H T]
+[   24.590 ms] P3    EATING    state=[T E H E T]
+[   29.814 ms] P3    THINKING  state=[T E H T T]
+[   31.383 ms] P0    HUNGRY    state=[H E H T T]
+[   33.641 ms] P1    THINKING  state=[H T H T T]
+[   33.661 ms] P0    EATING    state=[E T H T T]
+[   33.737 ms] P2    EATING    state=[E T E T T]
+[   39.756 ms] P4    HUNGRY    state=[E T E T H]
+[   41.852 ms] P0    THINKING  state=[T T E T H]
+[   41.870 ms] P4    EATING    state=[T T E T E]
+[   45.902 ms] P2    THINKING  state=[T T T T E]
+[   48.905 ms] P3    HUNGRY    state=[T T T H E]
+[   48.959 ms] P1    HUNGRY    state=[T H T H E]
+[   48.980 ms] P1    EATING    state=[T E T H E]
+[   53.060 ms] P1    THINKING  state=[T T T H E]
+[   57.057 ms] P4    THINKING  state=[T T T H T]
+[   57.077 ms] P3    EATING    state=[T T T E T]
+[   64.283 ms] P3    THINKING  state=[T T T T T]
+---------------- SUMMARY ----------------
+  P0   meals=2  avg_wait=1.15 ms  max_wait=2.28 ms
+  P1   meals=2  avg_wait=7.62 ms  max_wait=15.22 ms
+  P2   meals=2  avg_wait=6.04 ms  max_wait=12.07 ms
+  P3   meals=2  avg_wait=6.26 ms  max_wait=8.17 ms
+  P4   meals=2  avg_wait=1.07 ms  max_wait=2.12 ms
+total meals             : 10 (expected 10)
+philosophers unfinished : 0
+chopstick shared by two eaters (violations): 0
+max eating at once      : 2 (limit 2)
+average wait while hungry: 4.43 ms
+longest wait while hungry: 15.22 ms
+elapsed                 : 64.4 ms
+deadlock                : none (all philosophers finished)
+RESULT                  : PASS
+[exit status 0]
