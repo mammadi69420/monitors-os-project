@@ -109,6 +109,8 @@ dl_excerpt = "\n".join([
 doc = k.new_document("Monitors (Topic 05): Project Report",
                      "Muhammad Abdul Rehman Nosherwani, Aiman Aslam")
 k.page_numbers(doc, "CS-330 Operating Systems | Topic 05: Monitors")
+k.page_header(doc, FIG / "nust_logo.png", "National University of Sciences & Technology",
+              "Semester Project Report")
 
 k.cover(
     doc,

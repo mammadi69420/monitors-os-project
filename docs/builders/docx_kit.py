@@ -137,6 +137,52 @@ def page_numbers(doc: Document, text: str = "") -> None:
         r._element.append(el)
 
 
+def page_header(doc: Document, logo: Path, left: str, right: str = "",
+                logo_cm: float = 0.95) -> None:
+    """Header: the logo and `left` on the left, `right` on the right, a thin line below.
+    It sits inside the top margin, so the text of the pages does not move.
+    The first page (the cover) has no header."""
+    sec = doc.sections[0]
+    sec.different_first_page_header_footer = True
+    sec.header_distance = Cm(0.8)
+    header = sec.header
+    last = header.paragraphs[0]                 # a header has to end with a paragraph
+    widths = [logo_cm + 0.3, 9.4, TEXT_WIDTH_CM - logo_cm - 0.3 - 9.4]
+    t = header.add_table(1, 3, Cm(TEXT_WIDTH_CM))
+    last._p.addprevious(t._tbl)
+    t.autofit = False
+    margins = OxmlElement("w:tblCellMar")
+    for edge in ("left", "right"):
+        el = OxmlElement(f"w:{edge}")
+        el.set(qn("w:w"), "0")
+        el.set(qn("w:type"), "dxa")
+        margins.append(el)
+    t._tbl.tblPr.append(margins)
+    cells = t.rows[0].cells
+    for k, (cell, w) in enumerate(zip(cells, widths)):
+        t.columns[k].width = Cm(w)
+        cell.width = Cm(w)
+        borders = OxmlElement("w:tcBorders")
+        bottom = OxmlElement("w:bottom")
+        bottom.set(qn("w:val"), "single")
+        bottom.set(qn("w:sz"), "6")
+        bottom.set(qn("w:space"), "0")
+        bottom.set(qn("w:color"), "257DE0")
+        borders.append(bottom)
+        cell._tc.get_or_add_tcPr().append(borders)
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_before = Pt(0)
+        p.paragraph_format.space_after = Pt(3)
+        p.paragraph_format.line_spacing = 1.0
+    cells[0].paragraphs[0].add_run().add_picture(str(logo), width=Cm(logo_cm))
+    add_inline(cells[1].paragraphs[0], left, size=10, colour=NAVY, bold=True)
+    cells[2].paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    add_inline(cells[2].paragraphs[0], right, size=9, colour=GREY)
+    last.paragraph_format.space_after = Pt(0)
+    last.paragraph_format.line_spacing = Pt(2)
+
+
 def h1(doc, text):
     return doc.add_heading(text, level=1)
 
@@ -290,10 +336,11 @@ def rule(doc, colour: str = "257DE0", size: int = 12):
 def cover(doc, kicker, title, subtitle, topic_line, members, facts, date_text,
           logo=None, logo_cm: float = 3.4):
     """Cover page.  members = [(name, registration)], facts = [(label, value)].
-    logo = path of an image for the top left corner (optional)."""
+    logo = path of an image shown centred at the top (optional)."""
     if logo:
         doc.add_paragraph()
         p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.space_after = Pt(20)
         p.add_run().add_picture(str(logo), width=Cm(logo_cm))
     else:
