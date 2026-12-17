@@ -123,6 +123,7 @@ k.cover(
            ("Lab Engineer", "Mr. Muhammad Ali"),
            ("Department / Batch", "BS Artificial Intelligence 2024")],
     date_text="December 2026",
+    logo=FIG / "nust_logo.png",
 )
 
 # ---------------------------------------------------------------------------

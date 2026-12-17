@@ -287,10 +287,18 @@ def rule(doc, colour: str = "257DE0", size: int = 12):
     return p
 
 
-def cover(doc, kicker, title, subtitle, topic_line, members, facts, date_text):
-    """Cover page.  members = [(name, registration)], facts = [(label, value)]."""
-    for _ in range(3):
+def cover(doc, kicker, title, subtitle, topic_line, members, facts, date_text,
+          logo=None, logo_cm: float = 3.4):
+    """Cover page.  members = [(name, registration)], facts = [(label, value)].
+    logo = path of an image for the top left corner (optional)."""
+    if logo:
         doc.add_paragraph()
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(20)
+        p.add_run().add_picture(str(logo), width=Cm(logo_cm))
+    else:
+        for _ in range(3):
+            doc.add_paragraph()
     para(doc, kicker, size=11, colour=GREY, after=2)
     rule(doc)
     p = para(doc, title, size=34, colour=NAVY, after=4)
